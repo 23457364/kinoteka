@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — Кинотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🎮 Кинотека миров</a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Каталог</a>
+        <a href="admin.html" class="nav-link active">Админ-панель</a>
+      </nav>
+      <button class="btn btn-outline" id="logout-btn">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container" id="admin-content" hidden>
+    <h1>Админ-панель</h1>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="worlds">Миры</button>
+      <button class="tab" data-tab="characters">Персонажи</button>
+      <button class="tab" data-tab="lore">Лор</button>
+    </div>
+
+    <!-- МИРЫ -->
+    <section class="tab-panel active" id="tab-worlds">
+      <h2>Управление мирами</h2>
+      <form id="world-form" class="form-card">
+        <input type="hidden" id="world-id">
+        <div class="form-row">
+          <label>Название<input type="text" id="world-title" required></label>
+          <label>Жанр
+            <select id="world-genre" required>
+              <option value="">— выберите —</option>
+              <option>RPG</option><option>Фэнтези</option><option>Sci-Fi</option>
+              <option>Шутер</option><option>Хоррор</option><option>Стратегия</option>
+            </select>
+          </label>
+        </div>
+        <label>Описание<textarea id="world-description" rows="3" required></textarea></label>
+        <label>Обложка (URL)<input type="url" id="world-cover" placeholder="https://..."></label>
+        <label>Карта мира (URL)<input type="url" id="world-map-url" placeholder="https://..."></label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="world-submit">Добавить мир</button>
+          <button type="button" class="btn btn-ghost" id="world-cancel" hidden>Отмена</button>
+        </div>
+      </form>
+      <div id="worlds-admin-list" class="admin-list"></div>
+    </section>
+
+    <!-- ПЕРСОНАЖИ -->
+    <section class="tab-panel" id="tab-characters">
+      <h2>Управление персонажами</h2>
+      <form id="char-form" class="form-card">
+        <input type="hidden" id="char-id">
+        <label>Мир<select id="char-world" required></select></label>
+        <div class="form-row">
+          <label>Имя<input type="text" id="char-name" required></label>
+          <label>Роль<input type="text" id="char-role" placeholder="Протагонист" required></label>
+        </div>
+        <label>Описание<textarea id="char-description" rows="3" required></textarea></label>
+        <label>Изображение (URL)<input type="url" id="char-image" placeholder="https://..."></label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="char-submit">Добавить персонажа</button>
+          <button type="button" class="btn btn-ghost" id="char-cancel" hidden>Отмена</button>
+        </div>
+      </form>
+      <div id="chars-admin-list" class="admin-list"></div>
+    </section>
+
+    <!-- ЛОР -->
+    <section class="tab-panel" id="tab-lore">
+      <h2>Управление лором</h2>
+      <form id="lore-form" class="form-card">
+        <input type="hidden" id="lore-id">
+        <label>Мир<select id="lore-world" required></select></label>
+        <label>Заголовок<input type="text" id="lore-title" required></label>
+        <label>Текст<textarea id="lore-content" rows="5" required></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="lore-submit">Добавить статью</button>
+          <button type="button" class="btn btn-ghost" id="lore-cancel" hidden>Отмена</button>
+        </div>
+      </form>
+      <div id="lore-admin-list" class="admin-list"></div>
+    </section>
+  </main>
+
+  <div id="access-denied" class="container" hidden>
+    <h1>Доступ запрещён</h1>
+    <p>Эта страница доступна только администратору.</p>
+    <a href="index.html" class="btn btn-primary">На главную</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container"><p>© 2026 Кинотека игровых миров. Курсовой проект.</p></div>
+  </footer>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

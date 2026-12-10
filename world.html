@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мир — Кинотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🎮 Кинотека миров</a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Каталог</a>
+        <a href="admin.html" class="nav-link admin-link" id="admin-link" hidden>Админ-панель</a>
+      </nav>
+      <button class="btn btn-outline" id="login-btn">Войти</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="index.html" class="back-link">← Назад к каталогу</a>
+    <section id="world-header" class="world-header"></section>
+
+    <section class="world-section">
+      <h2>Карта мира</h2>
+      <div id="world-map" class="map-container"></div>
+    </section>
+
+    <section class="world-section">
+      <h2>Лор и история</h2>
+      <div id="lore-list" class="lore-list"></div>
+    </section>
+
+    <section class="world-section">
+      <h2>Персонажи</h2>
+      <div id="characters-grid" class="grid grid-small"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© 2026 Кинотека игровых миров. Курсовой проект.</p></div>
+  </footer>
+
+  <div class="modal" id="auth-modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close">×</button>
+      <h2 id="auth-title">Вход</h2>
+      <form id="auth-form">
+        <label>Email<input type="email" id="auth-email" required></label>
+        <label>Пароль<input type="password" id="auth-password" required minlength="6"></label>
+        <p class="error" id="auth-error" hidden></p>
+        <button type="submit" class="btn btn-primary" id="auth-submit">Войти</button>
+      </form>
+      <p class="switch-mode"><span id="switch-text">Нет аккаунта?</span> <a href="#" id="switch-mode">Зарегистрироваться</a></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/world-page.js"></script>
+</body>
+</html>
