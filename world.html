@@ -58,6 +58,18 @@
       <p class="switch-mode"><span id="switch-text">Нет аккаунта?</span> <a href="#" id="switch-mode">Зарегистрироваться</a></p>
     </div>
   </div>
+    <!-- Модальное окно персонажа -->
+  <div class="modal" id="char-modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="char-modal-close">×</button>
+      <h2 id="char-modal-name">Имя персонажа</h2>
+      <div class="card-meta" style="margin-bottom: 10px;">
+        <span class="tag" id="char-modal-role">Роль</span>
+      </div>
+      <img id="char-modal-image" src="" alt="" style="width: 100%; border-radius: 8px; margin-bottom: 15px; display: none;">
+      <p id="char-modal-desc" style="white-space: pre-wrap; color: var(--text-muted);"></p>
+    </div>
+  </div>
 
   <script type="module" src="js/world-page.js"></script>
 </body>

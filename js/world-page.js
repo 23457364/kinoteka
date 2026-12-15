@@ -83,8 +83,23 @@ function renderCharacters(characters) {
     charsEl.innerHTML = `<p class="empty">Персонажи не добавлены.</p>`;
     return;
   }
+  
+  // Получаем элементы модалки
+  const charModal = document.getElementById("char-modal");
+  const charModalName = document.getElementById("char-modal-name");
+  const charModalRole = document.getElementById("char-modal-role");
+  const charModalDesc = document.getElementById("char-modal-desc");
+  const charModalImg = document.getElementById("char-modal-image");
+  const charModalClose = document.getElementById("char-modal-close");
+
+  // Обработчик закрытия
+  charModalClose.addEventListener("click", () => charModal.hidden = true);
+  charModal.addEventListener("click", (e) => {
+    if (e.target === charModal) charModal.hidden = true;
+  });
+
   charsEl.innerHTML = characters.map((c) => `
-    <article class="card">
+    <article class="card" data-char-id="${c.id}">
       <div class="card-img">
         ${c.imageUrl ? `<img src="${escapeAttr(c.imageUrl)}" alt="${escapeAttr(c.name)}" loading="lazy">` : ``}
       </div>
@@ -95,6 +110,29 @@ function renderCharacters(characters) {
       </div>
     </article>
   `).join("");
+
+  // Навешиваем клик на каждую карточку
+  charsEl.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      const charId = card.getAttribute("data-char-id");
+      const charData = characters.find(c => c.id === charId);
+      
+      if (charData) {
+        charModalName.textContent = charData.name;
+        charModalRole.textContent = charData.role || "—";
+        charModalDesc.textContent = charData.description || "";
+        
+        if (charData.imageUrl) {
+          charModalImg.src = charData.imageUrl;
+          charModalImg.style.display = "block";
+        } else {
+          charModalImg.style.display = "none";
+        }
+        
+        charModal.hidden = false;
+      }
+    });
+  });
 }
 
 function renderLore(lore) {

@@ -13,6 +13,7 @@ import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/
 // DOM
 const adminContent = document.getElementById("admin-content");
 const accessDenied = document.getElementById("access-denied");
+const adminLink    = document.getElementById("admin-link");
 const logoutBtn    = document.getElementById("logout-btn");
 
 const worldForm = document.getElementById("world-form");
@@ -70,6 +71,9 @@ onAuthStateChanged(auth, (user) => {
   const isAdmin = user && user.email === ADMIN_EMAIL;
   adminContent.hidden = !isAdmin;
   accessDenied.hidden = !!isAdmin;
+  // Ссылка на админку и кнопка выхода видны только администратору
+  if (adminLink) adminLink.hidden = !isAdmin;
+  if (logoutBtn) logoutBtn.hidden = !isAdmin;
   if (isAdmin) initAdmin();
 });
 
