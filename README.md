@@ -4,7 +4,7 @@
 
 Специальность: 09.02.07 Информационные системы и программирование.
 
-**Демо:** https://23457364.github.io/kyrsach/  
+**Демо:** https://23457364.github.io/kinoteka/  
 **Автор:** Медвидь Даниил Алексеевич, группа ДКИП-302ри.
 
 ## 📖 О проекте
@@ -24,7 +24,7 @@
 - **Frontend:** HTML5 (семантическая верстка), CSS3 (Flexbox, Grid, Media Queries), JavaScript (ES6+, модули, DOM, async/await).
 - **Backend (BaaS):** Firebase (Firestore Database, Firebase Authentication).
 - **Инструменты:** VS Code, Git, GitHub, Live Server.
-- **Деплой:** GitHub Pages — https://23457364.github.io/kyrsach/
+- **Деплой:** GitHub Pages — https://23457364.github.io/kinoteka/
 
 ## 🎬 Презентация и отчёт
 
