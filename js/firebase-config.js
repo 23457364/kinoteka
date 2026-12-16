@@ -18,3 +18,13 @@ export const db = getFirestore(app);
 export const auth = getAuth(app);
 
 export const ADMIN_EMAIL = "23457364@mail.ru";
+
+// После переименования репозитория kyrsach -> kinoteka старые ссылки на media
+// из Firestore заменяем на относительный путь media/...
+export function resolveMediaUrl(url) {
+  if (!url) return "";
+  return String(url).replace(
+    /^https?:\/\/(?:www\.)?23457364\.github\.io\/(?:kyrsach|kinoteka)\/media\//i,
+    "media/"
+  );
+}

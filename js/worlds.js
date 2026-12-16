@@ -3,7 +3,7 @@
 // Загружает коллекцию worlds, рендерит карточки, поиск и фильтр.
 // ===================================================================
 
-import { db } from "./firebase-config.js";
+import { db, resolveMediaUrl } from "./firebase-config.js";
 import {
   collection, getDocs, orderBy, query
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -40,7 +40,7 @@ function renderWorlds(worlds) {
     card.className = "card";
     card.innerHTML = `
       <div class="card-img">
-        ${world.coverUrl ? `<img src="${escapeAttr(world.coverUrl)}" alt="${escapeAttr(world.title)}" loading="lazy">` : ``}
+        ${world.coverUrl ? `<img src="${escapeAttr(resolveMediaUrl(world.coverUrl))}" alt="${escapeAttr(world.title)}" loading="lazy">` : ``}
       </div>
       <div class="card-body">
         <h3 class="card-title">${escapeHtml(world.title)}</h3>

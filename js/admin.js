@@ -3,7 +3,7 @@
 // CRUD для коллекций worlds, characters, lore.
 // ===================================================================
 
-import { db, auth, ADMIN_EMAIL } from "./firebase-config.js";
+import { db, auth, ADMIN_EMAIL, resolveMediaUrl } from "./firebase-config.js";
 import {
   collection, doc, addDoc, getDocs, updateDoc, deleteDoc,
   query, orderBy, serverTimestamp
@@ -124,7 +124,7 @@ async function renderWorldsAdmin() {
   }
   w.list.innerHTML = worldsCache.map(x => `
     <div class="admin-item">
-      <div class="admin-item-thumb">${x.coverUrl ? `<img src="${escapeAttr(x.coverUrl)}" alt="">` : ``}</div>
+      <div class="admin-item-thumb">${x.coverUrl ? `<img src="${escapeAttr(resolveMediaUrl(x.coverUrl))}" alt="">` : ``}</div>
       <div class="admin-item-info">
         <div class="admin-item-title">${escapeHtml(x.title)}</div>
         <div class="admin-item-sub">${escapeHtml(x.genre || "—")}</div>
@@ -145,7 +145,7 @@ function fillWorldForm(id) {
   const x = worldsCache.find(i => i.id === id);
   if (!x) return;
   w.id.value = x.id; w.title.value = x.title || ""; w.genre.value = x.genre || "";
-  w.desc.value = x.description || ""; w.cover.value = x.coverUrl || ""; w.map.value = x.mapUrl || "";
+  w.desc.value = x.description || ""; w.cover.value = resolveMediaUrl(x.coverUrl); w.map.value = resolveMediaUrl(x.mapUrl);
   w.submit.textContent = "Сохранить изменения";
   w.cancel.hidden = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -166,7 +166,7 @@ async function renderCharactersAdmin() {
   const worldName = (id) => worldsCache.find(x => x.id === id)?.title || "(мир удалён)";
   c.list.innerHTML = chars.map(ch => `
     <div class="admin-item">
-      <div class="admin-item-thumb">${ch.imageUrl ? `<img src="${escapeAttr(ch.imageUrl)}" alt="">` : ``}</div>
+      <div class="admin-item-thumb">${ch.imageUrl ? `<img src="${escapeAttr(resolveMediaUrl(ch.imageUrl))}" alt="">` : ``}</div>
       <div class="admin-item-info">
         <div class="admin-item-title">${escapeHtml(ch.name)}</div>
         <div class="admin-item-sub">${escapeHtml(ch.role || "—")} · ${escapeHtml(worldName(ch.worldId))}</div>
@@ -187,7 +187,7 @@ function fillCharForm(id, chars) {
   const x = chars.find(i => i.id === id);
   if (!x) return;
   c.id.value = x.id; c.world.value = x.worldId || ""; c.name.value = x.name || "";
-  c.role.value = x.role || ""; c.desc.value = x.description || ""; c.image.value = x.imageUrl || "";
+  c.role.value = x.role || ""; c.desc.value = x.description || ""; c.image.value = resolveMediaUrl(x.imageUrl);
   c.submit.textContent = "Сохранить изменения";
   c.cancel.hidden = false;
   window.scrollTo({ top: 0, behavior: "smooth" });

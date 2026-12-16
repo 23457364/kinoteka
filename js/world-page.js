@@ -3,7 +3,7 @@
 // Читает ?id= из URL, загружает мир и связанные документы.
 // ===================================================================
 
-import { db } from "./firebase-config.js";
+import { db, resolveMediaUrl } from "./firebase-config.js";
 import {
   doc, getDoc, collection, getDocs, query, where
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -60,7 +60,7 @@ async function loadWorldPage() {
 function renderWorldHeader(world) {
   headerEl.innerHTML = `
     <div class="cover">
-      ${world.coverUrl ? `<img src="${escapeAttr(world.coverUrl)}" alt="${escapeAttr(world.title)}">` : ``}
+      ${world.coverUrl ? `<img src="${escapeAttr(resolveMediaUrl(world.coverUrl))}" alt="${escapeAttr(world.title)}">` : ``}
     </div>
     <div>
       <h1>${escapeHtml(world.title)}</h1>
@@ -72,7 +72,7 @@ function renderWorldHeader(world) {
 
 function renderMap(world) {
   if (world.mapUrl) {
-    mapEl.innerHTML = `<img src="${escapeAttr(world.mapUrl)}" alt="Карта мира ${escapeAttr(world.title)}" loading="lazy">`;
+    mapEl.innerHTML = `<img src="${escapeAttr(resolveMediaUrl(world.mapUrl))}" alt="Карта мира ${escapeAttr(world.title)}" loading="lazy">`;
   } else {
     mapEl.innerHTML = `<p class="empty">Карта для этого мира пока не добавлена.</p>`;
   }
@@ -101,7 +101,7 @@ function renderCharacters(characters) {
   charsEl.innerHTML = characters.map((c) => `
     <article class="card" data-char-id="${c.id}">
       <div class="card-img">
-        ${c.imageUrl ? `<img src="${escapeAttr(c.imageUrl)}" alt="${escapeAttr(c.name)}" loading="lazy">` : ``}
+        ${c.imageUrl ? `<img src="${escapeAttr(resolveMediaUrl(c.imageUrl))}" alt="${escapeAttr(c.name)}" loading="lazy">` : ``}
       </div>
       <div class="card-body">
         <h3 class="card-title">${escapeHtml(c.name)}</h3>
@@ -123,7 +123,7 @@ function renderCharacters(characters) {
         charModalDesc.textContent = charData.description || "";
         
         if (charData.imageUrl) {
-          charModalImg.src = charData.imageUrl;
+          charModalImg.src = resolveMediaUrl(charData.imageUrl);
           charModalImg.style.display = "block";
         } else {
           charModalImg.style.display = "none";
